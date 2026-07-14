@@ -1,9 +1,21 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { FiMapPin, FiHome, FiDroplet, FiMaximize, FiArrowUpRight } from 'react-icons/fi'
-import { PROPERTIES } from '../components/Properties'
+import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
+import {
+  FiMapPin,
+  FiHome,
+  FiDroplet,
+  FiMaximize,
+  FiArrowUpRight,
+} from "react-icons/fi";
+import { PROPERTIES } from "../components/Properties";
 
 const AllProperties = () => {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   return (
     <main className="min-h-screen bg-[#0F1B2B] pb-24 pt-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -16,8 +28,8 @@ const AllProperties = () => {
             Browse Every Property
           </h1>
           <p className="mt-4 text-base leading-relaxed text-slate-400">
-            {PROPERTIES.length} homes currently available — tap any listing
-            for the full details, photos, and pricing.
+            {PROPERTIES.length} homes currently available — tap any listing for
+            the full details, photos, and pricing.
           </p>
         </div>
 
@@ -89,7 +101,7 @@ const AllProperties = () => {
         </div>
       </div>
     </main>
-  )
-}
+  );
+};
 
-export default AllProperties
+export default AllProperties;

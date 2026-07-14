@@ -2,8 +2,16 @@ import React from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { FiArrowLeft, FiMapPin, FiHome, FiDroplet, FiMaximize, FiPhone } from 'react-icons/fi'
 import { getPropertyById } from './Properties'
-
+import { useEffect } from 'react'
 const PropertyDetail = () => {
+
+   useEffect(() => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }, []);
+
   const { id } = useParams()
   const navigate = useNavigate()
   const property = getPropertyById(id)
